@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chaand Raat Wishes 🌙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* --- Theme Variables --- */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0b0c15, #1f1c2c, #302b63);
+      --text-color: #fff;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.15);
+      --btn-bg: linear-gradient(45deg, #ff6b6b, #ffd700);
+      --btn-hover: linear-gradient(45deg, #ffd700, #ff6b6b);
+      --accent: #ffd700;
+      --accent-light: #fff8e1;
+      --input-bg: rgba(255,255,255,0.1);
+      --input-text: #fff;
+      --glow-color: rgba(255, 215, 0, 0.6);
+    }
+
+    .light-theme {
+      --bg-gradient: linear-gradient(135deg, #ffecd2, #fcb69f);
+      --text-color: #2c3e50;
+      --card-bg: rgba(255, 255, 255, 0.6);
+      --card-border: rgba(255, 255, 255, 0.8);
+      --btn-bg: linear-gradient(45deg, #d63384, #ff6b6b);
+      --btn-hover: linear-gradient(45deg, #ff6b6b, #d63384);
+      --accent: #8a2be2;
+      --accent-light: #e0c3fc;
+      --input-bg: rgba(255,255,255,0.8);
+      --input-text: #333;
+      --glow-color: rgba(138, 43, 226, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+      position: relative;
+    }
+
+    /* --- Decorative Elements --- */
+    .moon {
+      position: fixed;
+      top: 8%;
+      right: 10%;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fffdf0, #ffd700);
+      box-shadow: 0 0 40px var(--glow-color), 0 0 80px var(--glow-color);
+      z-index: 0;
+      transition: all 0.5s ease;
+    }
+    .moon::after {
+      content: '';
+      position: absolute;
+      top: 20px; left: 15px;
+      width: 20px; height: 20px;
+      background: rgba(0,0,0,0.05);
+      border-radius: 50%;
+      box-shadow: 40px 30px 0 -5px rgba(0,0,0,0.05), 20px 50px 0 -8px rgba(0,0,0,0.05);
+    }
+
+    .stars-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 2px white;
+      animation: shoot 3s infinite linear;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes shoot {
+      0% { transform: translateX(0) translateY(0); opacity: 1; }
+      100% { transform: translateX(-500px) translateY(500px); opacity: 0; }
+    }
+
+    .container {
+      z-index: 10;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      margin: 0 0 15px 0;
+      background: linear-gradient(to right, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 15px var(--glow-color));
+      animation: textGlow 3s infinite alternate;
+    }
+
+    @keyframes textGlow {
+      0% { filter: drop-shadow(0 0 10px var(--glow-color)); }
+      100% { filter: drop-shadow(0 0 25px var(--accent)); }
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      margin-bottom: 40px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .btn-main {
+      padding: 15px 50px;
+      font-size: 1.1rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      color: #000;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: var(--btn-bg);
+      background-size: 200% 200%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-main:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      background-position: right center;
+    }
+
+    /* Main Greeting Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    
+    .modal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 40px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 480px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      transform: scale(0.8) translateY(50px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top: 1px solid rgba(255,255,255,0.4);
+      border-left: 1px solid rgba(255,255,255,0.4);
+    }
+    
+    .modal-overlay.active { display: flex; }
+    .modal-overlay.active .modal-card { transform: scale(1) translateY(0); opacity: 1; }
+
+    .close-btn {
+      position: absolute;
+      top: 15px; right: 20px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: all 0.3s;
+      z-index: 10;
+      color: var(--text-color);
+    }
+    .close-btn:hover { opacity: 1; transform: rotate(90deg); }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 15px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.2);
+      color: var(--input-text);
+      text-align: center;
+      font-size: 1.1rem;
+      outline: none;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+    
+    input[type="text"]:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 15px var(--glow-color);
+        background: rgba(0,0,0,0.3);
+    }
+    
+    input::placeholder { color: rgba(255,255,255,0.5); }
+    .light-theme input::placeholder { color: rgba(0,0,0,0.5); }
+
+    #resultArea { display: none; animation: fadeIn 1s ease; }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-box {
+      margin-top: 20px;
+      font-size: 1rem;
+      line-height: 1.8;
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Media Circles */
+    .media-circles {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .video-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 20px var(--glow-color);
+      background: rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .video-circle:hover {
+      transform: scale(1.15) rotate(10deg);
+      box-shadow: 0 0 35px var(--accent);
+    }
+
+    .video-circle img, 
+    .video-circle video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .circle-label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.75rem;
+      opacity: 0.7;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- LIGHTBOX --- */
+    .lightbox-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      cursor: pointer;
+    }
+    
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 15px;
+      box-shadow: 0 0 50px var(--glow-color);
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .lightbox-content img, 
+    .lightbox-content video {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 15px;
+      border: 2px solid var(--accent);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 30px;
+      font-size: 2.5rem;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s, color 0.3s;
+    }
+    .lightbox-close:hover { transform: rotate(90deg); color: var(--accent); }
+
+    /* Control Buttons */
+    .control-btn {
+      position: fixed;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 12px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: white;
+      z-index: 200;
+      backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+    }
+    .control-btn:hover {
+      transform: scale(1.15);
+      background: rgba(255,255,255,0.2);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    /* Music button removed from CSS, only theme button remains */
+    .theme-btn { top: 20px; right: 20px; }
+    .light-theme .control-btn { color: #333; border-color: rgba(0,0,0,0.1); }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Moon -->
+  <div class="moon"></div>
+
+  <!-- Particles -->
+  <div class="stars-container" id="stars"></div>
+
+  <!-- Controls -->
+  <!-- Music Button Removed -->
+  <button class="control-btn theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1>Chaand Raat Mubarak</h1>
+    <p class="subtitle">The moon is sighted, the magic begins!</p>
+    <button class="btn-main" onclick="openModal()">Tap for Surprise 🎁</button>
+  </div>
+
+  <!-- Audio Element Removed -->
+
+  <!-- Greeting Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      
+      <div id="inputSection">
+        <h2 style="margin-bottom: 10px;">Plz Introduce Yourself 😅</h2>
+        <input type="text" id="nameInput" placeholder="Enter your name...">
+        <br>
+        <button class="btn-main" style="padding: 10px 30px; width: 100%;" onclick="generateWish()">Get Your Wish 🥰</button>
+      </div>
+
+      <div id="resultArea">
+        <div style="font-size: 3rem; margin-bottom: 10px;">🥰😇💓🌙</div>
+        <h2 id="greetingName" style="font-family: 'Great Vibes'; font-size: 2.8rem; margin: 10px 0; color: var(--accent);"></h2>
+        
+        <div class="message-box">
+          <p><strong>Chaand E Farsh ko ❣️ <br/> Chaand E Arsh Mubarak 🌙</strong></p>
+          <p>Chand Rat Mubarak!<br>
+          May this blessed night keep coming in your life ever and ever after.</p>
+          <p>Chaand Raat Mubarak to you and your family, may Allah bless you all.</p>
+          <p style="margin-top: 20px; font-weight:bold;">From Noor... 🥰😇</p>
+        </div>
+        
+        <!-- Media Circles -->
+        <div class="media-circles">
+          
+          <div>
+            <div class="video-circle" onclick="openLightbox('video', 'vv.mp4')">
+              <video src="vv.mp4" muted loop autoplay playsinline></video>
+            </div>
+            <span class="circle-label">Watch Me</span>
+          </div>
+
+          <div>
+            <div class="video-circle" onclick="openLightbox('image', 'chaand.jpg')">
+              <img src="chaand.jpg" alt="Chaand Image">
+            </div>
+            <span class="circle-label">View Me</span>
+          </div>
+
+          <div>
+            <div class="video-circle" onclick="openLightbox('video', 'vdeo.mp4')">
+              <video src="vdeo.mp4" muted loop autoplay playsinline></video>
+            </div>
+            <span class="circle-label">Play Me</span>
+          </div>
+
+        </div>
+        
+        <button class="btn-main" style="margin-top: 25px; padding: 10px 20px; font-size: 0.9rem;" onclick="resetCard()">Go Back 🤗</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <div class="lightbox-content" id="lightboxContent" onclick="event.stopPropagation()">
+      <!-- Content inserted by JS -->
+    </div>
+  </div>
+
+  <script>
+    // --- Initial Setup ---
+    window.onload = function() {
+      createStars();
+    };
+
+    // --- Functions ---
+
+    function createStars() {
+      const container = document.getElementById("stars");
+      // Create Static Stars
+      for(let i=0; i<80; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        const size = Math.random() * 3;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.animationDelay = Math.random() * 5 + "s";
+        star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        container.appendChild(star);
+      }
+      
+      // Create Shooting Stars
+      for(let i=0; i<5; i++) {
+        const shooter = document.createElement("div");
+        shooter.className = "shooting-star";
+        shooter.style.top = Math.random() * 50 + "%";
+        shooter.style.right = "-10px";
+        shooter.style.animationDelay = (Math.random() * 10 + 5) + "s";
+        shooter.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        container.appendChild(shooter);
+      }
+    }
+
+    function openModal() {
+      document.getElementById("modalOverlay").classList.add("active");
+      document.getElementById("inputSection").style.display = "block";
+      document.getElementById("resultArea").style.display = "none";
+      document.getElementById("nameInput").value = "";
+    }
+
+    function closeModal() {
+      document.getElementById("modalOverlay").classList.remove("active");
+    }
+
+    function generateWish() {
+      const nameInput = document.getElementById("nameInput").value;
+      
+      if(!nameInput.trim()) {
+        const input = document.getElementById("nameInput");
+        input.style.animation = "shake 0.5s";
+        setTimeout(() => input.style.animation = "", 500);
+        return;
+      }
+
+      const capitalizedName = nameInput.charAt(0).toUpperCase() + nameInput.slice(1);
+
+      document.getElementById("inputSection").style.display = "none";
+      document.getElementById("resultArea").style.display = "block";
+      
+      document.getElementById("greetingName").innerText = `Chaand Raat Mubarak, ${capitalizedName}!`;
+    }
+
+    function resetCard() {
+      document.getElementById("inputSection").style.display = "block";
+      document.getElementById("resultArea").style.display = "none";
+      document.getElementById("nameInput").value = "";
+    }
+
+    // toggleMusic function removed
+
+    function toggleTheme() {
+      const body = document.body;
+      const btn = document.getElementById("themeBtn");
+      
+      body.classList.toggle("light-theme");
+
+      if (body.classList.contains("light-theme")) {
+        btn.innerText = "☀️";
+      } else {
+        btn.innerText = "🌙";
+      }
+    }
+
+    // --- Lightbox Functions ---
+
+    function openLightbox(type, src) {
+      const overlay = document.getElementById('lightboxOverlay');
+      const content = document.getElementById('lightboxContent');
+      
+      content.innerHTML = '';
+
+      if (type === 'image') {
+        content.innerHTML = `<img src="${src}" alt="Full Image">`;
+      } else if (type === 'video') {
+        content.innerHTML = `<video src="${src}" controls autoplay style="width: 100%;"></video>`;
+      }
+
+      overlay.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      const overlay = document.getElementById('lightboxOverlay');
+      const content = document.getElementById('lightboxContent');
+      
+      const video = content.querySelector('video');
+      if(video) video.pause();
+
+      overlay.style.display = 'none';
+    }
+    
+    // Add shake keyframe dynamically
+    const styleSheet = document.createElement("style");
+    styleSheet.innerText = `
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(10px); }
+            50% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+    `;
+    document.head.appendChild(styleSheet);
+  </script>
+</body>
+</html>
